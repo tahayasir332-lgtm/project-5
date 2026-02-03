@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Hub | Premium Mobile Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --accent-gold: #fbbf24;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(251, 191, 36, 0.4);
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #60a5fa, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-mesh {
+            background-color: #0f172a;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+        }
+        .brand-pill {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .brand-pill:hover {
+            background: rgba(251, 191, 36, 0.1);
+            border-color: #fbbf24;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal.active {
+            display: flex;
+        }
+        #mobile-menu {
+            transition: transform 0.3s ease-in-out;
+            transform: translateX(100%);
+        }
+        #mobile-menu.active {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass py-4 px-6 top-0 border-b border-white/5">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="text-2xl font-extrabold tracking-tight flex items-center gap-2">
+                <span class="bg-amber-400 text-slate-900 px-2 py-1 rounded italic">EH</span>
+                <span class="tracking-tighter">EliteHub</span>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex gap-10 text-[13px] font-bold uppercase tracking-widest text-slate-400">
+                <a href="#" class="hover:text-amber-400 transition">Home</a>
+                <a href="#services" class="hover:text-amber-400 transition">Services</a>
+                <a href="#repairing" class="hover:text-amber-400 transition">Repairing</a>
+                <a href="#gallery" class="hover:text-amber-400 transition">Accessories</a>
+                <a href="#buy-sell" class="hover:text-amber-400 transition">Buy & Sell</a>
+                <a href="#contact" class="hover:text-amber-400 transition text-amber-400 border-b border-amber-400 pb-1">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="tel:+923001234567" class="hidden sm:flex bg-amber-400 text-slate-900 px-6 py-2.5 rounded-xl font-bold text-sm hover:scale-105 transition active:scale-95 shadow-lg shadow-amber-400/20">
+                    Call Expert
+                </a>
+                <!-- Hamburger -->
+                <button class="lg:hidden text-white" onclick="toggleMenu()">
+                    <i data-lucide="menu" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Slide-out Menu -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-slate-950 p-10 lg:hidden flex flex-col justify-center gap-8 text-2xl font-bold">
+        <button class="absolute top-6 right-6" onclick="toggleMenu()">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <a href="#" onclick="toggleMenu()">Home</a>
+        <a href="#services" onclick="toggleMenu()">Services</a>
+        <a href="#repairing" onclick="toggleMenu()">Repairing</a>
+        <a href="#gallery" onclick="toggleMenu()">Accessories</a>
+        <a href="#buy-sell" onclick="toggleMenu()">Buy & Sell</a>
+        <a href="#contact" onclick="toggleMenu()">Contact</a>
+        <div class="mt-8">
+            <a href="tel:+923001234567" class="bg-amber-400 text-slate-900 px-8 py-4 rounded-2xl inline-block">Call Now</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-mesh min-h-screen flex items-center pt-32 pb-20 px-6">
+        <div class="max-w-5xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 py-2 px-5 rounded-full bg-amber-400/10 text-amber-400 text-xs font-bold uppercase tracking-widest mb-8 border border-amber-400/20">
+                <i data-lucide="shield-check" class="w-4 h-4"></i> Trusted by 5,000+ Locals
+            </div>
+            <h1 class="text-6xl md:text-8xl font-black mb-8 leading-[1.1] tracking-tighter">
+                Fix Your Tech <br> <span class="gradient-text">Upgrade Your Life</span>
+            </h1>
+            <p class="text-xl md:text-2xl font-medium text-slate-300 mb-4 italic max-w-3xl mx-auto">
+                The most reliable mobile shop for repairs, buying, and high-end accessories.
+            </p>
+            <p class="text-lg text-slate-500 mb-12 max-w-2xl mx-auto leading-relaxed">
+                Fast turnarounds, honest pricing, and quality you can see. Visit us today for an instant diagnostic.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-5 justify-center items-center">
+                <a href="https://wa.me/923001234567" class="w-full sm:w-auto flex items-center justify-center gap-3 bg-[#25D366] text-white px-12 py-6 rounded-[2rem] font-extrabold text-xl hover:shadow-[0_0_40px_rgba(37,211,102,0.4)] transition transform hover:-translate-y-1">
+                    <i data-lucide="message-circle" class="w-7 h-7"></i> WhatsApp Quote
+                </a>
+                <a href="#services" class="w-full sm:w-auto flex items-center justify-center gap-2 bg-white/5 border border-white/10 text-white px-10 py-6 rounded-[2rem] font-bold text-xl hover:bg-white/10 transition">
+                    Explore Services
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section id="services" class="py-32 px-6 bg-slate-950">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-6">
+                <div class="max-w-2xl">
+                    <h2 class="text-4xl md:text-6xl font-black mb-6 italic tracking-tighter uppercase">Our Core <span class="text-amber-400">Expertise</span></h2>
+                    <p class="text-slate-400 text-lg">We focus on high-quality delivery without the wait. Simple, transparent, and professional.</p>
+                </div>
+                <div class="h-1 w-32 bg-amber-400 rounded-full hidden md:block"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Mobile Repairing -->
+                <div class="glass p-10 rounded-[2.5rem] service-card cursor-pointer transition duration-300" onclick="openModal('repair-details')">
+                    <div class="w-16 h-16 bg-red-500/10 rounded-2xl flex items-center justify-center text-red-500 mb-8 border border-red-500/20">
+                        <i data-lucide="smartphone" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Precision Repair</h3>
+                    <p class="text-slate-400 mb-8 leading-relaxed">Screens, batteries, and motherboard diagnostics for all major brands.</p>
+                    <div class="flex items-center gap-2 text-amber-400 font-bold uppercase text-xs tracking-widest group">
+                        View Models <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-2 transition"></i>
+                    </div>
+                </div>
+
+                <!-- Accessories -->
+                <div id="gallery" class="glass p-10 rounded-[2.5rem] service-card cursor-pointer transition duration-300" onclick="openModal('acc-details')">
+                    <div class="w-16 h-16 bg-blue-500/10 rounded-2xl flex items-center justify-center text-blue-500 mb-8 border border-blue-500/20">
+                        <i data-lucide="headphones" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Pro Accessories</h3>
+                    <p class="text-slate-400 mb-8 leading-relaxed">Genuine chargers, premium covers, and military-grade tempered glass.</p>
+                    <div class="flex items-center gap-2 text-amber-400 font-bold uppercase text-xs tracking-widest group">
+                        Browse Stock <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-2 transition"></i>
+                    </div>
+                </div>
+
+                <!-- Buy & Sell -->
+                <div class="glass p-10 rounded-[2.5rem] service-card cursor-pointer transition duration-300" onclick="openModal('buy-details')">
+                    <div class="w-16 h-16 bg-purple-500/10 rounded-2xl flex items-center justify-center text-purple-500 mb-8 border border-purple-500/20">
+                        <i data-lucide="shopping-bag" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Buy & Sell Hub</h3>
+                    <p class="text-slate-400 mb-8 leading-relaxed">New, used, PTA, and Non-PTA. Get cash for your old phone instantly.</p>
+                    <div class="flex items-center gap-2 text-amber-400 font-bold uppercase text-xs tracking-widest group">
+                        Latest Deals <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-2 transition"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Repairing Section (Clean Brand Grid) -->
+    <section id="repairing" class="py-32 px-6 bg-slate-900 border-y border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <span class="text-amber-400 font-black tracking-[0.3em] uppercase text-xs">Expert Support</span>
+                <h2 class="text-4xl md:text-5xl font-bold mt-4 mb-6">Repairing All Major Brands</h2>
+                <div class="h-1 w-20 bg-amber-400 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-6 mb-20">
+                <div class="brand-pill p-6 rounded-3xl text-center group">
+                    <i data-lucide="apple" class="w-8 h-8 mx-auto mb-4 group-hover:text-amber-400 transition"></i>
+                    <p class="font-bold text-sm">Apple</p>
+                    <p class="text-[10px] text-slate-500 mt-1 uppercase">iPhone 11-15 Pro</p>
+                </div>
+                <div class="brand-pill p-6 rounded-3xl text-center group">
+                    <i data-lucide="smartphone" class="w-8 h-8 mx-auto mb-4 text-blue-400"></i>
+                    <p class="font-bold text-sm">Samsung</p>
+                    <p class="text-[10px] text-slate-500 mt-1 uppercase">S & A Series</p>
+                </div>
+                <div class="brand-pill p-6 rounded-3xl text-center group">
+                    <i data-lucide="smartphone" class="w-8 h-8 mx-auto mb-4 text-green-400"></i>
+                    <p class="font-bold text-sm">Oppo</p>
+                    <p class="text-[10px] text-slate-500 mt-1 uppercase">Reno & F Series</p>
+                </div>
+                <div class="brand-pill p-6 rounded-3xl text-center group">
+                    <i data-lucide="smartphone" class="w-8 h-8 mx-auto mb-4 text-blue-300"></i>
+                    <p class="font-bold text-sm">Vivo</p>
+                    <p class="text-[10px] text-slate-500 mt-1 uppercase">V & Y Series</p>
+                </div>
+                <div class="brand-pill p-6 rounded-3xl text-center group">
+                    <i data-lucide="smartphone" class="w-8 h-8 mx-auto mb-4 text-orange-400"></i>
+                    <p class="font-bold text-sm">Xiaomi</p>
+                    <p class="text-[10px] text-slate-500 mt-1 uppercase">Mi & Redmi</p>
+                </div>
+                <div class="brand-pill p-6 rounded-3xl text-center group">
+                    <i data-lucide="smartphone" class="w-8 h-8 mx-auto mb-4 text-blue-500"></i>
+                    <p class="font-bold text-sm">Tecno</p>
+                    <p class="text-[10px] text-slate-500 mt-1 uppercase">Camon & Spark</p>
+                </div>
+                <div class="brand-pill p-6 rounded-3xl text-center group">
+                    <i data-lucide="smartphone" class="w-8 h-8 mx-auto mb-4 text-emerald-400"></i>
+                    <p class="font-bold text-sm">Infinix</p>
+                    <p class="text-[10px] text-slate-500 mt-1 uppercase">Hot & Note</p>
+                </div>
+            </div>
+            
+            <p class="text-center text-slate-500 italic text-sm mb-10">“All major models supported. We use precision tools for every fix.”</p>
+            
+            <div class="glass p-10 rounded-[3rem] flex flex-col md:flex-row items-center justify-between gap-8 border-l-8 border-l-amber-400">
+                <div class="text-center md:text-left">
+                    <h4 class="text-2xl font-bold mb-2 uppercase tracking-tighter italic">Instant Diagnostic</h4>
+                    <p class="text-slate-400 max-w-lg">Walk in with a problem, walk out with a solution. No long queues, no hidden costs.</p>
+                </div>
+                <a href="https://wa.me/923001234567" class="bg-amber-400 text-slate-900 px-12 py-5 rounded-2xl font-black uppercase text-sm tracking-widest hover:scale-105 transition">Get Price Quote</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Buy & Sell (Image Card Gallery Feel) -->
+    <section id="buy-sell" class="py-32 px-6 bg-slate-950">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl md:text-6xl font-black italic tracking-tighter mb-4 uppercase">Latest <span class="text-amber-400">Inventory</span></h2>
+                <p class="text-slate-400 text-lg">Checked, verified, and ready for a new owner</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Phone Category 1 -->
+                <div class="glass overflow-hidden rounded-[3rem] group">
+                    <div class="h-80 bg-slate-800 flex items-center justify-center relative border-b border-white/5">
+                        <i data-lucide="smartphone" class="w-24 h-24 text-slate-700"></i>
+                        <span class="absolute top-6 left-6 bg-amber-400/10 text-amber-400 px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest border border-amber-400/20">Elite Premium</span>
+                    </div>
+                    <div class="p-10">
+                        <h4 class="text-2xl font-bold mb-3 italic uppercase">iPhones (Used)</h4>
+                        <p class="text-slate-500 text-sm mb-8 leading-relaxed">Available in PTA Approved, Non-PTA, and JV variants. Battery health always 85%+.</p>
+                        <div class="flex items-center justify-between border-t border-white/5 pt-8">
+                            <div>
+                                <p class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Starts From</p>
+                                <span class="text-2xl font-black text-white">Rs. 115k</span>
+                            </div>
+                            <a href="https://wa.me/923001234567" class="bg-white/5 p-4 rounded-2xl hover:bg-amber-400 hover:text-slate-900 transition"><i data-lucide="plus" class="w-6 h-6"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phone Category 2 -->
+                <div class="glass overflow-hidden rounded-[3rem] group">
+                    <div class="h-80 bg-slate-800 flex items-center justify-center relative border-b border-white/5">
+                        <i data-lucide="smartphone" class="w-24 h-24 text-slate-700"></i>
+                        <span class="absolute top-6 left-6 bg-blue-400/10 text-blue-400 px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest border border-blue-400/20">Official PTA</span>
+                    </div>
+                    <div class="p-10">
+                        <h4 class="text-2xl font-bold mb-3 italic uppercase">Android Flagships</h4>
+                        <p class="text-slate-500 text-sm mb-8 leading-relaxed">Samsung S-series and Pixel models. 100% verified PTA status and local warranty.</p>
+                        <div class="flex items-center justify-between border-t border-white/5 pt-8">
+                            <div>
+                                <p class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Starts From</p>
+                                <span class="text-2xl font-black text-white">Rs. 45k</span>
+                            </div>
+                            <a href="https://wa.me/923001234567" class="bg-white/5 p-4 rounded-2xl hover:bg-amber-400 hover:text-slate-900 transition"><i data-lucide="plus" class="w-6 h-6"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accessories Section -->
+                <div class="glass overflow-hidden rounded-[3rem] group border-dashed border-2 border-white/10 bg-transparent">
+                    <div class="h-80 bg-slate-900/50 flex items-center justify-center relative">
+                        <div class="grid grid-cols-2 gap-4">
+                            <i data-lucide="zap" class="text-amber-400 w-10 h-10"></i>
+                            <i data-lucide="headphones" class="text-blue-400 w-10 h-10"></i>
+                            <i data-lucide="box" class="text-red-400 w-10 h-10"></i>
+                            <i data-lucide="speaker" class="text-purple-400 w-10 h-10"></i>
+                        </div>
+                    </div>
+                    <div class="p-10">
+                        <h4 class="text-2xl font-bold mb-3 italic uppercase text-slate-300">New Arrivals</h4>
+                        <p class="text-slate-500 text-sm mb-8 leading-relaxed">Original Apple/Samsung Chargers, JBL Audio, and Privacy Glasses.</p>
+                        <a href="https://wa.me/923001234567" class="block w-full text-center py-4 rounded-2xl border border-white/10 font-bold hover:bg-white/5 transition uppercase tracking-widest text-xs">Browse Accessories</a>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="text-center text-slate-500 mt-12 text-sm font-medium">* Stock and prices vary daily. WhatsApp for live inventory pictures.</p>
+        </div>
+    </section>
+
+    <!-- Social Proof Section -->
+    <section class="py-24 px-6 bg-slate-900">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                <div class="glass p-8 rounded-3xl flex items-center gap-5">
+                    <div class="w-12 h-12 rounded-xl bg-amber-400 flex items-center justify-center text-slate-900">
+                        <i data-lucide="check-check"></i>
+                    </div>
+                    <div>
+                        <p class="font-black text-lg leading-none">100% Honest</p>
+                        <p class="text-xs text-slate-400 uppercase mt-1">Trusted Locally</p>
+                    </div>
+                </div>
+                <div class="glass p-8 rounded-3xl flex items-center gap-5">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500 flex items-center justify-center text-white">
+                        <i data-lucide="clock"></i>
+                    </div>
+                    <div>
+                        <p class="font-black text-lg leading-none">Fast Turnaround</p>
+                        <p class="text-xs text-slate-400 uppercase mt-1">Same day repairs</p>
+                    </div>
+                </div>
+                <div class="glass p-8 rounded-3xl flex items-center gap-5">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500 flex items-center justify-center text-white">
+                        <i data-lucide="shield"></i>
+                    </div>
+                    <div>
+                        <p class="font-black text-lg leading-none">Verified Parts</p>
+                        <p class="text-xs text-slate-400 uppercase mt-1">No local copies</p>
+                    </div>
+                </div>
+                <div class="glass p-8 rounded-3xl flex items-center gap-5">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500 flex items-center justify-center text-white">
+                        <i data-lucide="award"></i>
+                    </div>
+                    <div>
+                        <p class="font-black text-lg leading-none">Market Price</p>
+                        <p class="text-xs text-slate-400 uppercase mt-1">Fair exchange rates</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Bottom CTA -->
+    <section id="contact" class="py-32 px-6 bg-slate-950">
+        <div class="max-w-7xl mx-auto">
+            <div class="glass p-16 md:p-24 rounded-[4rem] text-center mb-24 relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-12 opacity-5">
+                    <i data-lucide="smartphone" class="w-64 h-64"></i>
+                </div>
+                <h2 class="text-5xl md:text-7xl font-black mb-8 italic tracking-tighter uppercase">Don't <span class="text-amber-400">Settle</span> for less</h2>
+                <p class="text-slate-400 mb-16 text-xl max-w-2xl mx-auto">Get your tech back on track today with the professionals who care.</p>
+                <div class="flex flex-col sm:flex-row gap-8 justify-center items-stretch">
+                    <a href="https://wa.me/923001234567" class="bg-[#25D366] text-white px-12 py-6 rounded-3xl font-black text-xl flex items-center justify-center gap-4 hover:shadow-[0_20px_50px_rgba(37,211,102,0.3)] transition">
+                        <i data-lucide="message-circle" class="w-8 h-8"></i> Chat on WhatsApp
+                    </a>
+                    <a href="tel:+923001234567" class="bg-white text-slate-900 px-12 py-6 rounded-3xl font-black text-xl flex items-center justify-center gap-4 hover:bg-slate-200 transition">
+                        <i data-lucide="phone-call" class="w-8 h-8"></i> Call Now
+                    </a>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-24 items-start px-8">
+                <div class="space-y-12">
+                    <div>
+                        <h3 class="text-3xl font-black italic uppercase tracking-tighter mb-4 text-amber-400">Location</h3>
+                        <p class="text-slate-400 text-lg flex items-center gap-3">
+                            <i data-lucide="map-pin" class="text-amber-400"></i> Shop #42, Commercial Market, Phase 2
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="text-3xl font-black italic uppercase tracking-tighter mb-4 text-amber-400">Working Hours</h3>
+                        <p class="text-slate-400 text-lg flex items-center gap-3">
+                            <i data-lucide="clock" class="text-amber-400"></i> Mon-Sat: 10AM - 10PM | Sun: 2PM-9PM
+                        </p>
+                    </div>
+                </div>
+                <div class="bg-white/5 rounded-[2rem] h-80 flex items-center justify-center border border-white/10 text-slate-600 italic">
+                    [Map Interaction Area]
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 border-t border-white/5 px-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12">
+            <div class="text-3xl font-black italic tracking-tighter">
+                <span class="text-amber-400">ELITE</span>HUB
+            </div>
+            <div class="flex gap-12 text-slate-500 font-bold text-xs uppercase tracking-widest">
+                <a href="#" class="hover:text-amber-400">Privacy</a>
+                <a href="#" class="hover:text-amber-400">Terms</a>
+                <a href="#" class="hover:text-amber-400">FAQ</a>
+            </div>
+            <div class="flex gap-6">
+                <div class="w-10 h-10 rounded-full glass flex items-center justify-center text-slate-400 hover:text-white transition cursor-pointer">
+                    <i data-lucide="facebook" class="w-5 h-5"></i>
+                </div>
+                <div class="w-10 h-10 rounded-full glass flex items-center justify-center text-slate-400 hover:text-white transition cursor-pointer">
+                    <i data-lucide="instagram" class="w-5 h-5"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals (Simplified Logic) -->
+    <div id="repair-details" class="modal" onclick="closeModal(this)">
+        <div class="glass p-12 rounded-[3rem] max-w-xl w-full" onclick="event.stopPropagation()">
+            <h3 class="text-3xl font-black italic mb-6 uppercase">Repairing Services</h3>
+            <div class="space-y-4 text-slate-300 mb-10">
+                <p class="flex items-center gap-3"><i data-lucide="check" class="text-amber-400"></i> Screen Replacement (OEM Grade)</p>
+                <p class="flex items-center gap-3"><i data-lucide="check" class="text-amber-400"></i> Battery Life Optimization</p>
+                <p class="flex items-center gap-3"><i data-lucide="check" class="text-amber-400"></i> Water Damage Recovery</p>
+                <p class="flex items-center gap-3"><i data-lucide="check" class="text-amber-400"></i> IC & Chip-level Soldering</p>
+            </div>
+            <button onclick="closeModal(this.closest('.modal'))" class="w-full bg-white/10 py-5 rounded-2xl font-black uppercase text-xs tracking-[0.2em] hover:bg-white/20 transition">Close Overlay</button>
+        </div>
+    </div>
+
+    <div id="acc-details" class="modal" onclick="closeModal(this)">
+        <div class="glass p-12 rounded-[3rem] max-w-xl w-full" onclick="event.stopPropagation()">
+            <h3 class="text-3xl font-black italic mb-6 uppercase">Accessories Stock</h3>
+            <div class="grid grid-cols-2 gap-6 mb-10 text-slate-300">
+                <div class="p-4 bg-white/5 rounded-2xl">Chargers & Adapters</div>
+                <div class="p-4 bg-white/5 rounded-2xl">Hi-Res Audio</div>
+                <div class="p-4 bg-white/5 rounded-2xl">Armor Cases</div>
+                <div class="p-4 bg-white/5 rounded-2xl">Pro Protectors</div>
+            </div>
+            <button onclick="closeModal(this.closest('.modal'))" class="w-full bg-white/10 py-5 rounded-2xl font-black uppercase text-xs tracking-[0.2em]">Close</button>
+        </div>
+    </div>
+
+    <div id="buy-details" class="modal" onclick="closeModal(this)">
+        <div class="glass p-12 rounded-[3rem] max-w-xl w-full" onclick="event.stopPropagation()">
+            <h3 class="text-3xl font-black italic mb-6 uppercase">Buy & Sell Info</h3>
+            <div class="space-y-4 text-slate-300 mb-10">
+                <p class="flex items-center gap-3"><i data-lucide="check" class="text-amber-400"></i> Competitive Trade-in Values</p>
+                <p class="flex items-center gap-3"><i data-lucide="check" class="text-amber-400"></i> Verified PTA Status Checks</p>
+                <p class="flex items-center gap-3"><i data-lucide="check" class="text-amber-400"></i> Installment Plans Available</p>
+            </div>
+            <button onclick="closeModal(this.closest('.modal'))" class="w-full bg-white/10 py-5 rounded-2xl font-black uppercase text-xs tracking-[0.2em]">Close</button>
+        </div>
+    </div>
+
+    <!-- Sticky Bottom WhatsApp (Mobile) -->
+    <div class="md:hidden fixed bottom-6 left-6 right-6 z-[100]">
+        <a href="https://wa.me/923001234567" class="flex w-full items-center justify-center gap-3 bg-[#25D366] text-white h-16 rounded-3xl font-black shadow-2xl active:scale-95 transition">
+            <i data-lucide="message-circle" class="w-6 h-6"></i> CHAT ON WHATSAPP
+        </a>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('active');
+            document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : 'auto';
+        }
+
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal(modal) {
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Smooth Scroll for local links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                
+                // Only prevent default and scroll if href is more than just '#'
+                if (href !== "#") {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                } else {
+                    // For pure "#" (Home link), scroll to top
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Close on ESC
+        window.onkeydown = function(event) {
+            if (event.keyCode === 27) {
+                document.querySelectorAll('.modal').forEach(m => m.classList.remove('active'));
+                document.body.style.overflow = 'auto';
+            }
+        };
+    </script>
+</body>
+</html>
